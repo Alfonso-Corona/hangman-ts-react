@@ -1,4 +1,4 @@
-import styles from "../style/Keyboard.module.css"
+import styles from "../style/Keyboard.module.css";
 
 const KEYS = [
   "a",
@@ -29,7 +29,19 @@ const KEYS = [
   "z",
 ];
 
-const Keyboard = () => {
+type KeyboardProps = {
+  activeLetters: string[];
+  inactiveLetters: string[];
+  addGuessedLetters: (letter: string) => void;
+  disabled?: boolean
+};
+
+const Keyboard = ({
+  activeLetters,
+  inactiveLetters,
+  addGuessedLetters,
+  disabled = false
+}: KeyboardProps) => {
   return (
     <div
       style={{
@@ -38,11 +50,20 @@ const Keyboard = () => {
         gap: ".5rem",
       }}
     >
-      
-      {KEYS.map(key => {
-        return <button className={`${styles.btn}`} key={key}>{key}</button>
+      {KEYS.map((key) => {
+        const isActive = activeLetters.includes(key);
+        const isInactive = inactiveLetters.includes(key);
+        return (
+          <button
+            className={`${styles.btn} ${isActive ? styles.active : ""} ${isInactive ? styles.inactive : ""}`}
+            key={key}
+            onClick={() => addGuessedLetters(key)}
+            disabled={isInactive || isActive || disabled}
+          >
+            {key}
+          </button>
+        );
       })}
-
     </div>
   );
 };
